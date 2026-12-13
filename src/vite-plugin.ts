@@ -21,7 +21,7 @@ export interface CapVitePluginOptions {
 export function capVitePlugin(options: CapVitePluginOptions): Plugin {
   const platform = parseCapacitorPlatform(options.capArgs[0])
   if (!platform) {
-    throw new Error('The first `cap run` argument must be `ios`, `android`, or `harmony`.')
+    throw new Error('The first `cap run` argument must be `ios`, `android`, or `ohos`.')
   }
   const resolvedPlatform: CapacitorPlatform = platform
 

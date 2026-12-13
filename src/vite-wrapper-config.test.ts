@@ -22,7 +22,7 @@ describe('vite-wrapper-config', () => {
     vi.clearAllMocks()
     vi.resetModules()
     process.env.CAP_VITE_BASE_CONFIG = '/repo/app/vite.config.ts'
-    process.env.CAP_VITE_CAP_ARGS_JSON = JSON.stringify(['harmony', '--target', '127.0.0.1:5555'])
+    process.env.CAP_VITE_CAP_ARGS_JSON = JSON.stringify(['ohos', '--target', '127.0.0.1:5555'])
     process.env.CAP_VITE_CONFIG_LOADER = 'runner'
     process.env.CAP_VITE_ROOT = '/repo/app'
   })
@@ -64,7 +64,7 @@ describe('vite-wrapper-config', () => {
       'runner',
     )
     expect(capVitePlugin).toHaveBeenCalledWith({
-      capArgs: ['harmony', '--target', '127.0.0.1:5555'],
+      capArgs: ['ohos', '--target', '127.0.0.1:5555'],
     })
     expect(config).toEqual({
       plugins: [{ name: 'cap-vite:run-capacitor' }],

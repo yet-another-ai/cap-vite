@@ -6,7 +6,7 @@ describe('parseCapacitorPlatform', () => {
   it('accepts supported platforms', () => {
     expect(parseCapacitorPlatform('ios')).toBe('ios')
     expect(parseCapacitorPlatform('android')).toBe('android')
-    expect(parseCapacitorPlatform('harmony')).toBe('harmony')
+    expect(parseCapacitorPlatform('ohos')).toBe('ohos')
   })
 
   it('rejects unsupported platforms', () => {
@@ -53,12 +53,12 @@ describe('pickServerUrl', () => {
 describe('resolveCapRunArgs', () => {
   it('keeps an explicit --target argument untouched', async () => {
     await expect(resolveCapRunArgs(
-      ['harmony', '--target', '127.0.0.1:5555'],
-      { CAPACITOR_DEVICE_ID_HARMONY: 'ignored-device' },
-    )).resolves.toEqual(['harmony', '--target', '127.0.0.1:5555'])
+      ['ohos', '--target', '127.0.0.1:5555'],
+      { CAPACITOR_DEVICE_ID_OHOS: 'ignored-device' },
+    )).resolves.toEqual(['ohos', '--target', '127.0.0.1:5555'])
   })
 
-  it('injects --target from CAPACITOR_DEVICE_ID_ANDROID, CAPACITOR_DEVICE_ID_IOS, and CAPACITOR_DEVICE_ID_HARMONY', async () => {
+  it('injects --target from CAPACITOR_DEVICE_ID_ANDROID, CAPACITOR_DEVICE_ID_IOS, and CAPACITOR_DEVICE_ID_OHOS', async () => {
     await expect(resolveCapRunArgs(
       ['android', '--flavor', 'release'],
       { CAPACITOR_DEVICE_ID_ANDROID: 'emulator-5554' },
@@ -70,21 +70,21 @@ describe('resolveCapRunArgs', () => {
     )).resolves.toEqual(['ios', '--target', 'iPhone 16 Pro', '--scheme', 'AIRI'])
 
     await expect(resolveCapRunArgs(
-      ['harmony'],
-      { CAPACITOR_DEVICE_ID_HARMONY: '127.0.0.1:5555' },
-    )).resolves.toEqual(['harmony', '--target', '127.0.0.1:5555'])
+      ['ohos'],
+      { CAPACITOR_DEVICE_ID_OHOS: '127.0.0.1:5555' },
+    )).resolves.toEqual(['ohos', '--target', '127.0.0.1:5555'])
   })
 
   it('does not use the other platform device id', async () => {
     const listTargets = vi.fn(async () => [
-      { id: 'harmony-device' },
+      { id: 'ohos-device' },
     ])
 
     await expect(resolveCapRunArgs(
-      ['harmony'],
+      ['ohos'],
       { CAPACITOR_DEVICE_ID_ANDROID: 'emulator-5554' },
       listTargets,
-    )).resolves.toEqual(['harmony', '--target', 'harmony-device'])
+    )).resolves.toEqual(['ohos', '--target', 'ohos-device'])
   })
 
   it('supports the --target=value form when checking existing args', async () => {
@@ -102,21 +102,21 @@ describe('resolveCapRunArgs', () => {
     ])
 
     await expect(resolveCapRunArgs(
-      ['harmony'],
+      ['ohos'],
       {},
       listTargets,
-    )).resolves.toEqual(['harmony', '--target', 'first-device'])
-    expect(listTargets).toHaveBeenCalledWith('harmony')
+    )).resolves.toEqual(['ohos', '--target', 'first-device'])
+    expect(listTargets).toHaveBeenCalledWith('ohos')
   })
 
   it('throws when no default device target is available', async () => {
     const listTargets = vi.fn(async () => [])
 
     await expect(resolveCapRunArgs(
-      ['harmony'],
+      ['ohos'],
       {},
       listTargets,
-    )).rejects.toThrow('No harmony devices or simulators found.')
+    )).rejects.toThrow('No ohos devices or simulators found.')
   })
 })
 
@@ -124,20 +124,20 @@ describe('shouldRestartForNativeChange', () => {
   it('restarts for native source files inside the selected platform directory', () => {
     expect(shouldRestartForNativeChange('/repo/app/ios/App/AppDelegate.swift', 'ios', '/repo/app')).toBe(true)
     expect(shouldRestartForNativeChange('/repo/app/android/app/src/main/AndroidManifest.xml', 'android', '/repo/app')).toBe(true)
-    expect(shouldRestartForNativeChange('/repo/app/harmony/entry/src/main/ets/entryability/EntryAbility.ets', 'harmony', '/repo/app')).toBe(true)
-    expect(shouldRestartForNativeChange('/repo/app/harmony/entry/src/main/module.json5', 'harmony', '/repo/app')).toBe(true)
+    expect(shouldRestartForNativeChange('/repo/app/ohos/entry/src/main/ets/entryability/EntryAbility.ets', 'ohos', '/repo/app')).toBe(true)
+    expect(shouldRestartForNativeChange('/repo/app/ohos/entry/src/main/module.json5', 'ohos', '/repo/app')).toBe(true)
   })
 
-  it('ignores web-side files and generated native output across platforms including harmony', () => {
-    expect(shouldRestartForNativeChange('/repo/app/src/main.ts', 'harmony', '/repo/app')).toBe(false)
+  it('ignores web-side files and generated native output across platforms including ohos', () => {
+    expect(shouldRestartForNativeChange('/repo/app/src/main.ts', 'ohos', '/repo/app')).toBe(false)
     expect(shouldRestartForNativeChange('/repo/app/ios/App/CapApp-SPM/Package.swift', 'ios', '/repo/app')).toBe(false)
     expect(shouldRestartForNativeChange('/repo/app/android/app/src/main/assets/public/index.html', 'android', '/repo/app')).toBe(false)
-    expect(shouldRestartForNativeChange('/repo/app/harmony/entry/src/main/resources/rawfile/public/index.html', 'harmony', '/repo/app')).toBe(false)
-    expect(shouldRestartForNativeChange('/repo/app/harmony/entry/src/main/resources/rawfile/capacitor.config.json', 'harmony', '/repo/app')).toBe(false)
-    expect(shouldRestartForNativeChange('/repo/app/harmony/entry/src/main/ets/capacitor/GeneratedPlugins.ets', 'harmony', '/repo/app')).toBe(false)
-    expect(shouldRestartForNativeChange('/repo/app/harmony/entry/oh-package.json5', 'harmony', '/repo/app')).toBe(false)
-    expect(shouldRestartForNativeChange('/repo/app/harmony/oh_modules/@ohos/hypium/index.ets', 'harmony', '/repo/app')).toBe(false)
-    expect(shouldRestartForNativeChange('/repo/app/harmony/.hvigor/cache/build.json5', 'harmony', '/repo/app')).toBe(false)
-    expect(shouldRestartForNativeChange('/repo/app/harmony/oh-package-lock.json5', 'harmony', '/repo/app')).toBe(false)
+    expect(shouldRestartForNativeChange('/repo/app/ohos/entry/src/main/resources/rawfile/public/index.html', 'ohos', '/repo/app')).toBe(false)
+    expect(shouldRestartForNativeChange('/repo/app/ohos/entry/src/main/resources/rawfile/capacitor.config.json', 'ohos', '/repo/app')).toBe(false)
+    expect(shouldRestartForNativeChange('/repo/app/ohos/entry/src/main/ets/capacitor/GeneratedPlugins.ets', 'ohos', '/repo/app')).toBe(false)
+    expect(shouldRestartForNativeChange('/repo/app/ohos/entry/oh-package.json5', 'ohos', '/repo/app')).toBe(false)
+    expect(shouldRestartForNativeChange('/repo/app/ohos/oh_modules/@ohos/hypium/index.ets', 'ohos', '/repo/app')).toBe(false)
+    expect(shouldRestartForNativeChange('/repo/app/ohos/.hvigor/cache/build.json5', 'ohos', '/repo/app')).toBe(false)
+    expect(shouldRestartForNativeChange('/repo/app/ohos/oh-package-lock.json5', 'ohos', '/repo/app')).toBe(false)
   })
 })

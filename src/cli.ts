@@ -1,6 +1,6 @@
 import { parseCapacitorPlatform } from './native'
 
-const usage = 'cap-vite [vite args...] -- <ios|android|harmony> [cap run args...]'
+const usage = 'cap-vite [vite args...] -- <ios|android|ohos> [cap run args...]'
 
 const helpText = [
   'Run a Vite dev server and forward a second argument group to `cap run`.',
@@ -11,7 +11,7 @@ const helpText = [
   'Examples:',
   '  cap-vite -- ios --target "iPhone 16 Pro"',
   '  cap-vite --host 0.0.0.0 --port 5173 -- android --target emulator-5554 --flavor release',
-  '  cap-vite -- harmony --target 127.0.0.1:5555',
+  '  cap-vite -- ohos --target 127.0.0.1:5555',
   '',
   'Notes:',
   '  Arguments before `--` are forwarded to Vite.',

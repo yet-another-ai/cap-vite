@@ -126,7 +126,7 @@ describe('capVitePlugin', () => {
     boundary.stdin = undefined
   })
 
-  it('restarts cap run for harmony when the terminal shortcut receives r', async () => {
+  it('restarts cap run for ohos when the terminal shortcut receives r', async () => {
     const firstRun = createMockResult()
     const secondRun = createMockResult()
     x.mockReturnValueOnce(firstRun).mockReturnValueOnce(secondRun)
@@ -138,14 +138,14 @@ describe('capVitePlugin', () => {
     const server = createMockServer()
 
     await configurePluginServer(capVitePlugin({
-      capArgs: ['harmony', '--target', '127.0.0.1:5555'],
+      capArgs: ['ohos', '--target', '127.0.0.1:5555'],
     }), server)
 
     server.httpServer.emit('listening')
 
     expect(emitKeypressEvents).toHaveBeenCalledWith(stdin)
     expect(stdin.setRawMode).toHaveBeenCalledWith(true)
-    expect(x).toHaveBeenNthCalledWith(1, 'cap', ['run', 'harmony', '--target', '127.0.0.1:5555'], {
+    expect(x).toHaveBeenNthCalledWith(1, 'cap', ['run', 'ohos', '--target', '127.0.0.1:5555'], {
       nodeOptions: {
         cwd: resolve(import.meta.dirname, 'testdata', 'app'),
         env: {
@@ -160,8 +160,8 @@ describe('capVitePlugin', () => {
 
     await vi.waitFor(() => {
       expect(firstRun.kill).toHaveBeenCalledWith('SIGINT')
-      expect(server.config.logger.info).toHaveBeenCalledWith('[cap-vite] manual restart requested. Re-running "cap run harmony --target 127.0.0.1:5555".')
-      expect(x).toHaveBeenNthCalledWith(2, 'cap', ['run', 'harmony', '--target', '127.0.0.1:5555'], {
+      expect(server.config.logger.info).toHaveBeenCalledWith('[cap-vite] manual restart requested. Re-running "cap run ohos --target 127.0.0.1:5555".')
+      expect(x).toHaveBeenNthCalledWith(2, 'cap', ['run', 'ohos', '--target', '127.0.0.1:5555'], {
         nodeOptions: {
           cwd: resolve(import.meta.dirname, 'testdata', 'app'),
           env: {

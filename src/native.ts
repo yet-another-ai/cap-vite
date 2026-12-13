@@ -6,7 +6,7 @@ import { basename, extname, relative, resolve, sep } from 'node:path'
 
 import { x } from 'tinyexec'
 
-export type CapacitorPlatform = 'android' | 'ios' | 'harmony'
+export type CapacitorPlatform = 'android' | 'ios' | 'ohos'
 
 interface CapacitorTarget {
   id?: string
@@ -40,7 +40,7 @@ const nativeExtensionsByPlatform: Record<CapacitorPlatform, Set<string>> = {
     '.properties',
     '.xml',
   ]),
-  harmony: new Set([
+  ohos: new Set([
     '.c',
     '.cmake',
     '.cpp',
@@ -48,6 +48,7 @@ const nativeExtensionsByPlatform: Record<CapacitorPlatform, Set<string>> = {
     '.h',
     '.hpp',
     '.json5',
+    '.so',
     '.ts',
   ]),
 }
@@ -66,7 +67,7 @@ const nativeNamesByPlatform: Record<CapacitorPlatform, Set<string>> = {
     'settings.gradle',
     'settings.gradle.kts',
   ]),
-  harmony: new Set([
+  ohos: new Set([
     'app.json5',
     'build-profile.json5',
     'CMakeLists.txt',
@@ -105,7 +106,7 @@ const ignoredPathPrefixesByPlatform: Record<CapacitorPlatform, string[][]> = {
     ['capacitor-cordova-android-plugins'],
     ['capacitor.settings.gradle'],
   ],
-  harmony: [
+  ohos: [
     ['capacitor-plugins'],
     ['entry', 'oh-package.json5'],
     ['entry', 'src', 'main', 'ets', 'capacitor'],
@@ -121,7 +122,7 @@ export function resolveCapBin(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 export function parseCapacitorPlatform(value: string | undefined): CapacitorPlatform | null {
-  return value === 'android' || value === 'ios' || value === 'harmony' ? value : null
+  return value === 'android' || value === 'ios' || value === 'ohos' ? value : null
 }
 
 export function hasCapacitorTargetArg(capArgs: string[]): boolean {
@@ -162,8 +163,8 @@ export async function resolveCapRunArgs(
   else if (platform === 'android') {
     target = env.CAPACITOR_DEVICE_ID_ANDROID
   }
-  else if (platform === 'harmony') {
-    target = env.CAPACITOR_DEVICE_ID_HARMONY
+  else if (platform === 'ohos') {
+    target = env.CAPACITOR_DEVICE_ID_OHOS
   }
 
   if (!target) {
@@ -217,7 +218,7 @@ export function shouldRestartForNativeChange(file: string, platform: CapacitorPl
   if (ignoredPathPrefixesByPlatform[platform].some(prefix =>
     prefix.every((segment, index) => relativeSegments[index] === segment),
   )) {
-    // NOTICE: Capacitor regenerates SPM / Gradle / Harmony plugin manifests and rawfile/public
+    // NOTICE: Capacitor regenerates SPM / Gradle / OHOS plugin manifests and rawfile/public
     // assets during `cap run` / `cap update`. Ignoring them avoids an infinite restart loop.
     return false
   }

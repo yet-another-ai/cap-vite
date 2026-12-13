@@ -3,14 +3,14 @@ import { describe, expect, it } from 'vitest'
 import { parseCapViteCliArgs } from './cli'
 
 describe('parseCapViteCliArgs', () => {
-  it('splits vite args from cap run args for ios, android, and harmony', () => {
+  it('splits vite args from cap run args for ios, android, and ohos', () => {
     expect(parseCapViteCliArgs(['--host', '0.0.0.0', '--port', '5173', '--', 'ios', '--target', 'iPhone 16 Pro'])).toEqual({
       capArgs: ['ios', '--target', 'iPhone 16 Pro'],
       viteArgs: ['--host', '0.0.0.0', '--port', '5173'],
     })
 
-    expect(parseCapViteCliArgs(['--host', '0.0.0.0', '--', 'harmony', '--target', '127.0.0.1:5555'])).toEqual({
-      capArgs: ['harmony', '--target', '127.0.0.1:5555'],
+    expect(parseCapViteCliArgs(['--host', '0.0.0.0', '--', 'ohos', '--target', '127.0.0.1:5555'])).toEqual({
+      capArgs: ['ohos', '--target', '127.0.0.1:5555'],
       viteArgs: ['--host', '0.0.0.0'],
     })
   })
@@ -28,19 +28,19 @@ describe('parseCapViteCliArgs', () => {
 
   it('rejects invocations without the cap run separator', () => {
     expect(() => parseCapViteCliArgs(['ios', '--target', 'iPhone 16 Pro'])).toThrow(
-      'cap-vite [vite args...] -- <ios|android|harmony> [cap run args...]',
+      'cap-vite [vite args...] -- <ios|android|ohos> [cap run args...]',
     )
   })
 
   it('rejects invocations without a platform after the separator', () => {
     expect(() => parseCapViteCliArgs(['--host', '0.0.0.0', '--'])).toThrow(
-      'cap-vite [vite args...] -- <ios|android|harmony> [cap run args...]',
+      'cap-vite [vite args...] -- <ios|android|ohos> [cap run args...]',
     )
   })
 
   it('rejects unsupported platforms', () => {
     expect(() => parseCapViteCliArgs(['--host', '0.0.0.0', '--', 'web', '--target', 'chrome'])).toThrow(
-      'cap-vite [vite args...] -- <ios|android|harmony> [cap run args...]',
+      'cap-vite [vite args...] -- <ios|android|ohos> [cap run args...]',
     )
   })
 })

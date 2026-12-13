@@ -152,7 +152,7 @@ export async function runCapVite(
   options: RunCapViteOptions = {},
 ): Promise<Output> {
   if (!parseCapacitorPlatform(capArgs[0])) {
-    throw new Error('The first `cap run` argument must be `ios`, `android`, or `harmony`.')
+    throw new Error('The first `cap run` argument must be `ios`, `android`, or `ohos`.')
   }
 
   const cwd = resolve(options.cwd ?? process.cwd())

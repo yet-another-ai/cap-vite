@@ -1,8 +1,8 @@
 {
   "name": "@yet-another-ai/cap-vite",
   "type": "module",
-  "version": "0.17.0",
-  "description": "CLI that starts a Vite dev server and runs Capacitor live reload (with HarmonyOS NEXT support)",
+  "version": "0.18.0",
+  "description": "CLI that starts a Vite dev server and runs Capacitor live reload (with HarmonyOS NEXT / ohos support)",
   "author": {
     "name": "Yet Another AI",
     "url": "https://github.com/yet-another-ai"
