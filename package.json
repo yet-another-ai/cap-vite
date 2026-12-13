@@ -37,14 +37,10 @@
   },
   "peerDependencies": {
     "@capacitor/cli": "^8.0.0 || ^9.0.0",
-    "@yet-another-ai/capacitor-cli": "^9.0.0",
     "vite": "^7.0.0 || ^8.0.0-beta.0 || ^8.0.0"
   },
   "peerDependenciesMeta": {
     "@capacitor/cli": {
-      "optional": true
-    },
-    "@yet-another-ai/capacitor-cli": {
       "optional": true
     }
   },
